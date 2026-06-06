@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        h2 {
+            color: #333;
+        }
+        label {
+            display: inline-block;
+            width: 150px;
+            margin-top: 10px;
+        }
+        input {
+            margin-top: 10px;
+            padding: 5px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+        }
+        #message {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            let username = document.getElementById("username").value.trim();
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+            let email = document.getElementById("email").value.trim();
+            let dob = document.getElementById("dob").value;
+            let message = document.getElementById("message");
+            message.innerHTML = "";
+            message.className = "";
+            // Validation 1: Check all fields are filled
+            if (username === "" || password === "" || confirmPassword === "" || email === "" || dob === "") {
+                message.innerHTML = "All fields are required.";
+                message.className = "error";
+                return false;
+            }
+            // Validation 2: Username length
+            if (username.length < 4) {
+                message.innerHTML = "Username must be at least 4 characters long.";
+                message.className = "error";
+                return false;
+            }
+            // Validation 3: Password length
+            if (password.length < 8) {
+                message.innerHTML = "Password must be at least 8 characters long.";
+                message.className = "error";
+                return false;
+            }
+            // Validation 4: Passwords match
+            if (password !== confirmPassword) {
+                message.innerHTML = "Password and Confirm Password do not match.";
+                message.className = "error";
+                return false;
+            }
+            // Validation 5: Email format
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (!email.match(emailPattern)) {
+                message.innerHTML = "Please enter a valid email address.";
+                message.className = "error";
+                return false;
+            }
+            message.innerHTML = "Registration Successful!";
+            message.className = "success";
+            return false;
+        }
+    </script>
+</head>
+<body>
+    <h2>Registration Page</h2>
+    <form onsubmit="return validateForm()">
+        <label>Username:</label>
+        <input type="text" id="username"><br>
+        <label>Password:</label>
+        <input type="password" id="password"><br>
+        <label>Confirm Password:</label>
+        <input type="password" id="confirmPassword"><br>
+        <label>Email ID:</label>
+        <input type="text" id="email"><br>
+        <label>Date of Birth:</label>
+        <input type="date" id="dob"><br>
+        <button type="submit">Submit</button>
+    </form>
+    <div id="message"></div>
+</body>
+</html>
